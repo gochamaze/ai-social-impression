@@ -2,10 +2,12 @@
 
 .ai-launcher{margin-top:24px;border-top:1px solid var(--line);padding-top:17px}
 .ai-launcher h2{font-size:15px;font-weight:700;color:var(--text);margin:0 0 11px;letter-spacing:0}
-.ai-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.ai-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
 .ai-button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-height:76px;padding:10px 5px;border:1px solid #365665;border-radius:10px;background:#0b202c;color:var(--text);font-size:12px;font-weight:700;line-height:1.35;transition:background .15s,border-color .15s}
 .ai-button:not(:disabled):hover{background:#173443;border-color:var(--cyan)}
 .ai-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;font-size:26px;line-height:1;font-weight:700}
 .ai-icon.chatgpt{background:#153e37;color:#b1f0db}.ai-icon.claude{background:#d58560;color:#261d18}.ai-icon.gemini{background:#222b54;color:#a6baff}.ai-icon.grok{background:#111a21;color:#fff;border:1px solid #455660;font-size:22px;font-style:italic}
+.ai-icon.muse{background:#e6defa;color:#553d89;font-size:21px;font-weight:800}
 .ai-note{color:var(--muted);font-size:13px;line-height:1.65;margin:10px 0 0}
+@media(max-width:680px){.ai-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){.ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
