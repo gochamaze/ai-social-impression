@@ -86,13 +86,13 @@ async function launchAI(event) {
   }
 }
 let resetTimer;
-function legacyCopy(value=fullPrompt) {
+function legacyCopy(value=fullPrompt,container=document.body) {
   const textarea=document.createElement('textarea');
   textarea.value=value;
   textarea.setAttribute('readonly','');
   textarea.style.position='fixed';
   textarea.style.opacity='0';
-  document.body.append(textarea);
+  container.append(textarea);
   textarea.select();
   textarea.setSelectionRange(0,textarea.value.length);
   try {
@@ -123,36 +123,63 @@ function showFallback(){image.hidden=true;document.querySelector('#sample-fallba
 image.addEventListener('error',showFallback);
 if(image.complete&&!image.naturalWidth)showFallback();
 
-const siteShareData={title:"AIが捉えた私の社会的印象",text:"AIとの対話から170種類の社会的特性を分析する無料プロンプト",url:"https://gochamaze.github.io/ai-social-impression/"};
+const siteShareData={title:"AIは、あなたをどんな人物として捉えているのか。",text:"AIは、あなたをどんな人物として捉えているのか。",url:"https://gochamaze.github.io/ai-social-impression/"};
+const shareMessage=siteShareData.text+' '+siteShareData.url;
+const shareDialog=document.querySelector('#share-dialog');
+const openShareButton=document.querySelector('#open-share');
+const closeShareButton=document.querySelector('#close-share');
 const nativeShareButton=document.querySelector('#native-share');
 const copySiteButton=document.querySelector('#copy-site-url');
+const copyMessageButton=document.querySelector('#copy-share-text');
 const shareStatus=document.querySelector('#share-status');
 const shareUrlField=document.querySelector('#share-url');
+const shareTextField=document.querySelector('#share-text-fallback');
+if(mobile) {
+  document.querySelector('#share-x').target='_self';
+  document.querySelector('#share-line').target='_self';
+}
 function setShareStatus(message,kind='') {
   shareStatus.textContent=message;
   shareStatus.className='share-status '+kind;
   shareStatus.hidden=!message;
 }
-function revealSiteUrl() {
-  shareUrlField.hidden=false;
-  shareUrlField.focus();
-  shareUrlField.select();
-}
-async function copySiteUrl() {
+function openShareDialog() {
   setShareStatus('');
-  shareUrlField.hidden=true;
+  shareTextField.hidden=true;
+  if(typeof shareDialog.showModal==='function') shareDialog.showModal();
+  else { shareDialog.setAttribute('open',''); closeShareButton.focus(); }
+}
+function closeShareDialog() {
+  if(typeof shareDialog.close==='function') shareDialog.close();
+  else { shareDialog.removeAttribute('open'); openShareButton.focus(); }
+}
+openShareButton.addEventListener('click',openShareDialog);
+closeShareButton.addEventListener('click',closeShareDialog);
+shareDialog.addEventListener('close',()=>openShareButton.focus());
+shareDialog.addEventListener('click',event=>{
+  if(event.target!==shareDialog) return;
+  const bounds=shareDialog.getBoundingClientRect();
+  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom) closeShareDialog();
+});
+shareUrlField.addEventListener('click',()=>shareUrlField.select());
+async function copyShareValue(value,field,successText) {
+  setShareStatus('');
+  shareTextField.hidden=true;
   try {
     if(navigator.clipboard && window.isSecureContext) {
-      try { await navigator.clipboard.writeText(siteShareData.url); }
-      catch { legacyCopy(siteShareData.url); }
-    } else { legacyCopy(siteShareData.url); }
-    setShareStatus('サイトのURLをコピーしました。','good');
+      try { await navigator.clipboard.writeText(value); }
+      catch { legacyCopy(value,shareDialog); }
+    } else { legacyCopy(value,shareDialog); }
+    setShareStatus(successText,'good');
   } catch {
-    revealSiteUrl();
-    setShareStatus('自動コピーできませんでした。表示されたURLを手動でコピーしてください。','error');
+    field.hidden=false;
+    field.focus();
+    field.select();
+    setShareStatus('自動コピーできませんでした。選択されたテキストを手動でコピーしてください。','error');
   }
 }
-copySiteButton.addEventListener('click',copySiteUrl);
+copySiteButton.addEventListener('click',()=>copyShareValue(siteShareData.url,shareUrlField,'リンクをコピーしました。'));
+copyMessageButton.addEventListener('click',()=>copyShareValue(shareMessage,shareTextField,'タイトルとリンクをコピーしました。'));
 if(typeof navigator.share==='function' && (!navigator.canShare || navigator.canShare(siteShareData))) {
   nativeShareButton.hidden=false;
   nativeShareButton.addEventListener('click',async()=>{
@@ -160,7 +187,7 @@ if(typeof navigator.share==='function' && (!navigator.canShare || navigator.canS
     try { await navigator.share(siteShareData); }
     catch(error) {
       if(error.name==='AbortError') return;
-      setShareStatus('共有メニューを開けませんでした。Xで共有するか、URLをコピーしてください。','error');
+      setShareStatus('共有メニューを開けませんでした。他の共有先やコピーをご利用ください。','error');
     }
   });
 }
