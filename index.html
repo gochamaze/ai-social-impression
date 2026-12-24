@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://gochamaze.github.io/ai-social-impression/">
   <link rel="canonical" href="https://gochamaze.github.io/ai-social-impression/">
   <title>AIが捉えた私の社会的印象 | プロンプト配布</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="header shell">
@@ -33,13 +33,15 @@
         <div class="ai-launcher" aria-label="AIを選んでプロンプトをコピー">
           <h2>お使いのAIで試す</h2>
           <div class="ai-grid">
-            <button type="button" class="ai-button" data-url="https://chatgpt.com/" data-name="ChatGPT" disabled aria-label="全文をコピーしてChatGPTを開く"><span class="ai-icon chatgpt" aria-hidden="true">✳</span><span>ChatGPT</span></button>
-            <button type="button" class="ai-button" data-url="https://claude.ai/new" data-name="Claude" disabled aria-label="全文をコピーしてClaudeを開く"><span class="ai-icon claude" aria-hidden="true">✺</span><span>Claude</span></button>
-            <button type="button" class="ai-button" data-url="https://gemini.google.com/app" data-name="Gemini" disabled aria-label="全文をコピーしてGeminiを開く"><span class="ai-icon gemini" aria-hidden="true">✦</span><span>Gemini</span></button>
-            <button type="button" class="ai-button" data-url="https://grok.com/" data-name="Grok" disabled aria-label="全文をコピーしてGrokを開く"><span class="ai-icon grok" aria-hidden="true">G</span><span>Grok</span></button>
-            <button type="button" class="ai-button" data-url="https://muse.ai/" data-name="Muse" disabled aria-label="全文をコピーしてMuseを開く"><span class="ai-icon muse" aria-hidden="true">M</span><span>Muse</span></button>
+            <a class="ai-button" data-url="https://chatgpt.com/" data-name="ChatGPT" data-package="com.openai.chatgpt" aria-disabled="true" tabindex="-1" aria-label="全文をコピーしてChatGPTを開く"><span class="ai-icon chatgpt" aria-hidden="true">✳</span><span>ChatGPT</span></a>
+            <a class="ai-button" data-url="https://claude.ai/new" data-name="Claude" data-package="com.anthropic.claude" aria-disabled="true" tabindex="-1" aria-label="全文をコピーしてClaudeを開く"><span class="ai-icon claude" aria-hidden="true">✺</span><span>Claude</span></a>
+            <a class="ai-button" data-url="https://gemini.google.com/app" data-name="Gemini" data-package="com.google.android.apps.bard" aria-disabled="true" tabindex="-1" aria-label="全文をコピーしてGeminiを開く"><span class="ai-icon gemini" aria-hidden="true">✦</span><span>Gemini</span></a>
+            <a class="ai-button" data-url="https://grok.com/" data-name="Grok" data-package="ai.x.grok" aria-disabled="true" tabindex="-1" aria-label="全文をコピーしてGrokを開く"><span class="ai-icon grok" aria-hidden="true">G</span><span>Grok</span></a>
+            <a class="ai-button" data-url="https://muse.ai/" data-name="Muse" data-package="com.facebook.aura" aria-disabled="true" tabindex="-1" aria-label="全文をコピーしてMuseを開く"><span class="ai-icon muse" aria-hidden="true">M</span><span>Muse</span></a>
           </div>
-          <p class="ai-note">アイコンを押すと全文がコピーされ、選んだAIが開きます。入力欄に貼り付けて送信してください。</p>
+          <p class="ai-note">アイコンを押すと全文がコピーされます。スマートフォンでは対応するアプリを優先し、開けない場合はWeb版へ。入力欄に貼り付けて送信してください。</p>
+          <a id="launch-next" class="text-link" hidden rel="noopener noreferrer"></a>
+          <p class="ai-note">アプリが開かない場合は、SafariやChromeでこのページを開き直すか、コピー後にアプリを手動で開いてください。</p>
         </div>
         <p class="micro status" role="status" aria-live="polite">プロンプトを読み込み中…</p>
         <div class="hero-meta">
@@ -92,6 +94,6 @@
     </section>
   </main>
   <footer class="shell"><span>SOCIAL IMPRESSION</span><span>対話に基づく暫定的な印象を、ひとつの画像に。</span></footer>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

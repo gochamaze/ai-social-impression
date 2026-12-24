@@ -3,6 +3,25 @@ const launchButtons = [...document.querySelectorAll('.ai-button')];
 const statuses = [...document.querySelectorAll('.status')];
 const promptText = document.querySelector('#prompt-text');
 let fullPrompt = '';
+const launchNext = document.querySelector('#launch-next');
+const ua = navigator.userAgent;
+const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Chrome supports explicit app intents with an HTTPS fallback. In embedded browsers,
+// use the normal HTTPS link instead of an intent that may be blocked.
+const androidChrome = /Android/i.test(ua) && /Chrome\//i.test(ua) && !/; wv\)|\bwv\b|Version\/|Twitter|Instagram|FBAN|FBAV|MicroMessenger|EdgA|OPR|SamsungBrowser/i.test(ua);
+function launchHref(link) {
+  const web = link.dataset.url;
+  if (!androidChrome) return web;
+  if (!web.startsWith('https://')) return web;
+  return 'intent://' + web.slice('https://'.length) + '#Intent;scheme=https;package=' + link.dataset.package + ';S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+}
+function showNext(link) {
+  launchNext.href=link.href;
+  launchNext.target=link.target;
+  launchNext.textContent=link.dataset.name+'を開く（コピー済み）';
+  launchNext.hidden=false;
+}
+
 function setStatus(message,kind) {
   statuses.forEach(el => { el.textContent=message; el.className='micro status '+(kind||''); });
 }
@@ -29,21 +48,34 @@ async function copyPrompt() {
     reportCopyFailure();
   }
 }
-async function launchAI(button) {
-  if (!fullPrompt || button.disabled) return;
-  const name=button.dataset.name, url=button.dataset.url;
-  button.disabled=true;
-  try {
-    await writeFullPrompt();
-  } catch {
-    reportCopyFailure();
-    button.disabled=false;
+async function launchAI(event) {
+  const link=event.currentTarget;
+  if (!fullPrompt || link.getAttribute('aria-disabled')==='true') {
+    event.preventDefault();
     return;
   }
+  const name=link.dataset.name, url=link.dataset.url;
+  launchNext.hidden=true;
+  if (mobile) {
+    // Keep the real link's default navigation inside the original tap. Opening a
+    // blank tab and redirecting after an asynchronous copy can bypass app links.
+    try {
+      legacyCopy();
+      setStatus('全文をコピーしました。'+name+'の入力欄へ貼り付けてください。','good');
+      return;
+    } catch {
+      event.preventDefault();
+      try {
+        await writeFullPrompt();
+        setStatus('全文をコピーしました。上のリンクを押して'+name+'を開いてください。','good');
+        showNext(link);
+      } catch { reportCopyFailure(); }
+      return;
+    }
+  }
+  event.preventDefault();
+  try { await writeFullPrompt(); } catch { reportCopyFailure(); return; }
   setStatus('全文をコピーしました。'+name+'の入力欄へ貼り付けてください。','good');
-  button.disabled=false;
-  // Open only after confirmed clipboard success. Fall back to same-tab navigation
-  // when a browser blocks an asynchronous new tab.
   let tab=null;
   try { tab=window.open('about:blank','_blank'); } catch {}
   if (tab) {
@@ -63,18 +95,24 @@ function legacyCopy() {
   document.body.append(textarea);
   textarea.select();
   textarea.setSelectionRange(0,textarea.value.length);
-  const ok=document.execCommand('copy');
-  textarea.remove();
-  if(!ok) throw Error('clipboard unavailable');
+  try {
+    if(!document.execCommand('copy')) throw Error('clipboard unavailable');
+  } finally { textarea.remove(); }
 }
 buttons.forEach(b=>b.addEventListener('click',copyPrompt));
-launchButtons.forEach(b=>b.addEventListener('click',()=>launchAI(b)));
+launchButtons.forEach(b=>b.addEventListener('click',launchAI));
 fetch('prompt.txt').then(r=>{if(!r.ok)throw Error('prompt unavailable');return r.text()}).then(t=>{
   fullPrompt=t;
   promptText.textContent=t;
   document.querySelector('#char-count').textContent=t.length.toLocaleString('ja-JP')+'文字・全170項目';
   buttons.forEach(b=>b.disabled=false);
-  launchButtons.forEach(b=>b.disabled=false);
+  launchButtons.forEach(b=>{
+    b.href=launchHref(b);
+    b.target=mobile?'_self':'_blank';
+    b.rel='noopener noreferrer';
+    b.removeAttribute('aria-disabled');
+    b.removeAttribute('tabindex');
+  });
   setStatus('全文をコピーして、いつものAIで試せます。');
 }).catch(()=>{
   promptText.textContent='全文の読み込みに失敗しました。';
