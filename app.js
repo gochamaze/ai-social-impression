@@ -86,9 +86,9 @@ async function launchAI(event) {
   }
 }
 let resetTimer;
-function legacyCopy() {
+function legacyCopy(value=fullPrompt) {
   const textarea=document.createElement('textarea');
-  textarea.value=fullPrompt;
+  textarea.value=value;
   textarea.setAttribute('readonly','');
   textarea.style.position='fixed';
   textarea.style.opacity='0';
@@ -122,3 +122,45 @@ const image=document.querySelector('#sample-image');
 function showFallback(){image.hidden=true;document.querySelector('#sample-fallback').hidden=false;document.querySelector('#sample-caption').textContent='生成結果を基にした再現表示（元画像を取得できない場合）';}
 image.addEventListener('error',showFallback);
 if(image.complete&&!image.naturalWidth)showFallback();
+
+const siteShareData={title:"AIが捉えた私の社会的印象",text:"AIとの対話から170種類の社会的特性を分析する無料プロンプト",url:"https://gochamaze.github.io/ai-social-impression/"};
+const nativeShareButton=document.querySelector('#native-share');
+const copySiteButton=document.querySelector('#copy-site-url');
+const shareStatus=document.querySelector('#share-status');
+const shareUrlField=document.querySelector('#share-url');
+function setShareStatus(message,kind='') {
+  shareStatus.textContent=message;
+  shareStatus.className='share-status '+kind;
+  shareStatus.hidden=!message;
+}
+function revealSiteUrl() {
+  shareUrlField.hidden=false;
+  shareUrlField.focus();
+  shareUrlField.select();
+}
+async function copySiteUrl() {
+  setShareStatus('');
+  shareUrlField.hidden=true;
+  try {
+    if(navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(siteShareData.url); }
+      catch { legacyCopy(siteShareData.url); }
+    } else { legacyCopy(siteShareData.url); }
+    setShareStatus('サイトのURLをコピーしました。','good');
+  } catch {
+    revealSiteUrl();
+    setShareStatus('自動コピーできませんでした。表示されたURLを手動でコピーしてください。','error');
+  }
+}
+copySiteButton.addEventListener('click',copySiteUrl);
+if(typeof navigator.share==='function' && (!navigator.canShare || navigator.canShare(siteShareData))) {
+  nativeShareButton.hidden=false;
+  nativeShareButton.addEventListener('click',async()=>{
+    setShareStatus('');
+    try { await navigator.share(siteShareData); }
+    catch(error) {
+      if(error.name==='AbortError') return;
+      setShareStatus('共有メニューを開けませんでした。Xで共有するか、URLをコピーしてください。','error');
+    }
+  });
+}

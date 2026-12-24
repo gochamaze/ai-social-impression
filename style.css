@@ -16,3 +16,15 @@
 #launch-next[hidden]{display:none}
 
 .icon-credits a{color:var(--cyan);text-underline-offset:3px}
+
+/* Share the page, independently of the prompt clipboard controls. */
+.site-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:15px;max-width:100%}
+.share-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.share-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.share-control{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;border:1px solid #365665;border-radius:8px;background:#0b202c;color:var(--text);font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap;cursor:pointer}
+.share-control:hover{border-color:var(--cyan);color:var(--cyan)}
+.share-control[hidden],.share-status[hidden],.share-url[hidden]{display:none}
+.share-status{flex-basis:100%;font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.share-status.good{color:var(--cyan)}.share-status.error{color:#f2b87e}
+.share-url{flex-basis:100%;width:100%;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);padding:8px;font:inherit;font-size:12px}
+@media(max-width:680px){.site-share{align-items:flex-start;gap:7px;flex-direction:column}.share-actions{display:flex;flex-wrap:wrap;gap:8px}.share-control{min-height:44px}}
