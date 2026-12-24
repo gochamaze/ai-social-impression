@@ -123,8 +123,9 @@ function showFallback(){image.hidden=true;document.querySelector('#sample-fallba
 image.addEventListener('error',showFallback);
 if(image.complete&&!image.naturalWidth)showFallback();
 
-const siteShareData={title:"AIは、あなたをどんな人物として捉えているのか。",text:"AIは、あなたをどんな人物として捉えているのか。",url:"https://gochamaze.github.io/ai-social-impression/"};
-const shareMessage=siteShareData.text+' '+siteShareData.url;
+const shareTags="#AI社会的印象分析 #生成AI #自己分析";
+const siteShareData={title:"AIは、あなたをどんな人物として捉えているのか。",text:"AIは、あなたをどんな人物として捉えているのか。"+' '+shareTags,url:"https://gochamaze.github.io/ai-social-impression/"};
+const shareMessage=siteShareData.title+' '+siteShareData.url+' '+shareTags;
 const shareDialog=document.querySelector('#share-dialog');
 const openShareButton=document.querySelector('#open-share');
 const closeShareButton=document.querySelector('#close-share');
@@ -179,7 +180,7 @@ async function copyShareValue(value,field,successText) {
   }
 }
 copySiteButton.addEventListener('click',()=>copyShareValue(siteShareData.url,shareUrlField,'リンクをコピーしました。'));
-copyMessageButton.addEventListener('click',()=>copyShareValue(shareMessage,shareTextField,'タイトルとリンクをコピーしました。'));
+copyMessageButton.addEventListener('click',()=>copyShareValue(shareMessage,shareTextField,'共有文をコピーしました。'));
 if(typeof navigator.share==='function' && (!navigator.canShare || navigator.canShare(siteShareData))) {
   nativeShareButton.hidden=false;
   nativeShareButton.addEventListener('click',async()=>{
