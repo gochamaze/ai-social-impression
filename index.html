@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071421">
+  <meta name="description" content="AIとの対話から170種類の社会的特性を分析し、共有用プロフィール画像を生成する無料プロンプト。全文をワンクリックでコピー。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIが捉えた私の社会的印象">
+  <meta property="og:description" content="AIは、あなたをどのような人物として捉えているのか。170項目の分析とビジュアルプロフィール。">
+  <meta property="og:image" content="https://gochamaze.github.io/ai-social-impression/sample.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://gochamaze.github.io/ai-social-impression/">
+  <link rel="canonical" href="https://gochamaze.github.io/ai-social-impression/">
+  <title>AIが捉えた私の社会的印象 | プロンプト配布</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header shell">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">✳</span> SOCIAL IMPRESSION</a>
+    <nav aria-label="ページ内ナビゲーション"><a href="#how">使い方</a><a href="#prompt">プロンプト</a><a href="#credits">参考文献</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> 170 TRAITS / ONE PROFILE</p>
+        <h1>AIは、あなたを<br>どんな人物として<br>捉えているのか。</h1>
+        <p class="lead">いつもの対話から、AIが形成した社会的印象を分析。170種類の社会的特性とその根拠を整理し、あなただけのビジュアルプロフィールを生成します。</p>
+        <div class="actions">
+          <button class="copy-button primary" type="button" disabled><span class="copy-icon" aria-hidden="true"></span><span>プロンプトを全文コピー</span></button>
+          <a class="secondary" href="#prompt">全文を見る</a>
+        </div>
+        <div class="ai-launcher" aria-label="AIを選んでプロンプトをコピー">
+          <h2>お使いのAIで試す</h2>
+          <div class="ai-grid">
+            <button type="button" class="ai-button" data-url="https://chatgpt.com/" data-name="ChatGPT" disabled aria-label="全文をコピーしてChatGPTを開く"><span class="ai-icon chatgpt" aria-hidden="true">✳</span><span>ChatGPT</span></button>
+            <button type="button" class="ai-button" data-url="https://claude.ai/new" data-name="Claude" disabled aria-label="全文をコピーしてClaudeを開く"><span class="ai-icon claude" aria-hidden="true">✺</span><span>Claude</span></button>
+            <button type="button" class="ai-button" data-url="https://gemini.google.com/app" data-name="Gemini" disabled aria-label="全文をコピーしてGeminiを開く"><span class="ai-icon gemini" aria-hidden="true">✦</span><span>Gemini</span></button>
+            <button type="button" class="ai-button" data-url="https://grok.com/" data-name="Grok" disabled aria-label="全文をコピーしてGrokを開く"><span class="ai-icon grok" aria-hidden="true">G</span><span>Grok</span></button>
+          </div>
+          <p class="ai-note">アイコンを押すと全文がコピーされ、選んだAIが開きます。入力欄に貼り付けて送信してください。</p>
+        </div>
+        <p class="micro status" role="status" aria-live="polite">プロンプトを読み込み中…</p>
+        <div class="hero-meta">
+          <div><strong>170</strong><span>社会的特性</span></div>
+          <div><strong>6</strong><span>分析・生成パート</span></div>
+          <div><strong>1</strong><span>SNS共有用画像</span></div>
+        </div>
+      </div>
+      <figure class="sample">
+        <div class="sample-frame">
+          <img src="sample.png" alt="生成例：前提を組み替える探究者。好奇心や分析性など8項目の主要特性、判定分布、注意すべき傾向をまとめたプロフィール" id="sample-image" width="1120" height="1400">
+          <div id="sample-fallback" class="fallback" hidden>
+            <span class="eyebrow">生成結果の内容例</span>
+            <h2>AIが捉えた私の社会的印象</h2>
+            <h3>前提を組み替える探究者</h3>
+            <div class="fallback-map"><ul><li>好奇心 <b>96</b></li><li>分析的 <b>95</b></li><li>懐疑的 <b>92</b></li><li>方法論的 <b>91</b></li></ul><div class="constellation">✳</div><ul><li>開放的 <b>91</b></li><li>慎重 <b>91</b></li><li>創造的 <b>90</b></li><li>表現明晰 <b>89</b></li></ul></div>
+            <p>異なる領域を横断し、前提を疑い、理論と実践の往復から説明を組み替える。</p>
+            <div class="fallback-details"><div><h4>判定分布</h4><p>Yes 62 · No 9<br>Unknown 99<br>中立・状況依存 15<br>情報不足 84</p></div><div><h4>注意すべき傾向</h4><p>議論好き 74<br>要求水準が高い 71<br>自己評価への不安 66（発声領域）</p></div></div>
+            <small>対話に基づく暫定的な印象。心理検査・内部表現の実測ではない。</small>
+          </div>
+        </div>
+        <figcaption id="sample-caption">生成サンプル · 実際の対話分析データから配布用に再生成</figcaption>
+      </figure>
+    </section>
+    <section class="section shell" id="how">
+      <h2>使い方</h2>
+      <div class="steps">
+        <article><span class="step-number">01</span><h3>AIを選ぶ</h3><p>アイコンを押すとプロンプト全文をコピーしてAIを開きます。全文コピーだけを行うボタンも利用できます。</p></article>
+        <article><span class="step-number">02</span><h3>AIに貼り付ける</h3><p>開いたAIの入力欄に貼り付け、確認して送信します。過去の対話や記憶を参照できる状態での利用をおすすめします。</p></article>
+        <article><span class="step-number">03</span><h3>結果を確認・共有</h3><p>分析結果と画像の数値が一致しているか確認してから、必要に応じてSNSで共有してください。</p></article>
+      </div>
+      <div class="notice"><strong>心理検査ではありません</strong><p>AIが参照できる情報やモデルによって結果は変わります。画像生成に対応していないAIでは、画像用プロンプトが出力されます。共有する際は個人情報やセンシティブな内容にもご注意ください。</p></div>
+    </section>
+    <section class="section shell" id="prompt">
+      <div class="section-head"><div><p class="eyebrow">FULL PROMPT</p><h2>プロンプト全文</h2><p>先ほどのプロンプトを全6部・170項目、省略せずに収録しています。</p></div><button class="copy-button primary compact" type="button" disabled><span class="copy-icon" aria-hidden="true"></span><span>全文コピー</span></button></div>
+      <div class="prompt-panel">
+        <div class="prompt-bar"><span id="char-count">全文を読み込み中</span><a href="prompt.txt" download="AI社会的印象分析プロンプト.txt">テキストを保存</a></div>
+        <pre id="prompt-text" tabindex="0" aria-label="プロンプト全文">読み込み中…</pre>
+      </div>
+      <p class="micro status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="section shell" id="credits">
+      <p class="eyebrow">SOURCE & CREDITS</p>
+      <h2>参考文献・クレジット</h2>
+      <div class="credits-grid">
+        <article><span class="credit-label">参考論文</span><h3>Object-side Representation Engineering: Social Representations and their Function in Large Language Models</h3><p>Wu, J. et al. (2026). arXiv:2612.27167, Appendix B.</p><a class="text-link" href="https://arxiv.org/abs/2612.27167" target="_blank" rel="noopener noreferrer">arXivで論文を読む</a></article>
+        <article><span class="credit-label">着想のきっかけ</span><h3>@kawauSOgood 氏の投稿</h3><p>この論文を知るきっかけとなったXの投稿です。</p><a class="text-link" href="https://x.com/kawauSOgood/status/2134503254784434524" target="_blank" rel="noopener noreferrer">元の投稿を見る</a></article>
+      </div>
+      <div class="attribution"><p><strong>プロンプト制作：</strong> ごちゃまぜ（ChatGPTと共同制作）</p><p>論文の170種類の社会的特性を参考に、独自の評価方法とビジュアルプロフィール生成機能を加えた非公式のプロンプトです。論文と同じ内部表現の抽出・測定を行うものではありません。</p></div>
+    </section>
+  </main>
+  <footer class="shell"><span>SOCIAL IMPRESSION</span><span>対話に基づく暫定的な印象を、ひとつの画像に。</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
